@@ -37,7 +37,9 @@ contract SIHAFlashLoanReceiver {
 
     mapping(address asset => AssetConfig config) public assetConfig;
 
-    event AssetConfigUpdated(address indexed asset, bool enabled, uint128 maxAmount, uint16 maxPremiumBps);
+    event AssetConfigUpdated(
+        address indexed asset, bool enabled, uint128 maxAmount, uint16 maxPremiumBps
+    );
     event PauseUpdated(bool paused);
     event FlashLoanRequested(address indexed asset, uint256 amount);
     event FlashLoanRepaid(address indexed asset, uint256 amount, uint256 premium);
