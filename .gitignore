@@ -13,3 +13,15 @@ states/
 # Optional
 .env
 .env.local
+
+# Foundry build output
+out/
+cache/
+broadcast/
+coverage/
+*.bin
+
+# Local secrets and RPC configuration
+.env
+.env.*
+!.env.example
