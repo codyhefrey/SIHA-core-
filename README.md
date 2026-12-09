@@ -41,4 +41,4 @@ Contributions must include tests, document assumptions and failure modes, and pa
 
 ## License
 
-A license must be explicitly selected and added before the repository is represented as permissively licensed. Until then, all rights are reserved by the respective copyright holder.
+This repository is released under the MIT License. See [LICENSE](LICENSE).
