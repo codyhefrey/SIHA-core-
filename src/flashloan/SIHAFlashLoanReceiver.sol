@@ -37,12 +37,7 @@ contract SIHAFlashLoanReceiver {
 
     mapping(address asset => AssetConfig config) public assetConfig;
 
-    event AssetConfigUpdated(
-        address indexed asset,
-        bool enabled,
-        uint128 maxAmount,
-        uint16 maxPremiumBps
-    );
+    event AssetConfigUpdated(address indexed asset, bool enabled, uint128 maxAmount, uint16 maxPremiumBps);
     event PauseUpdated(bool paused);
     event FlashLoanRequested(address indexed asset, uint256 amount);
     event FlashLoanRepaid(address indexed asset, uint256 amount, uint256 premium);
@@ -58,12 +53,10 @@ contract SIHAFlashLoanReceiver {
         addressesProvider = IPoolAddressesProvider(provider);
     }
 
-    function setAssetConfig(
-        address asset,
-        bool enabled,
-        uint128 maxAmount,
-        uint16 maxPremiumBps
-    ) external onlyOwner {
+    function setAssetConfig(address asset, bool enabled, uint128 maxAmount, uint16 maxPremiumBps)
+        external
+        onlyOwner
+    {
         if (asset == address(0) || maxPremiumBps > 10_000) {
             revert InvalidConfiguration();
         }
@@ -112,8 +105,8 @@ contract SIHAFlashLoanReceiver {
         bytes calldata
     ) external returns (bool) {
         if (
-            !loanActive || msg.sender != addressesProvider.getPool()
-                || initiator != address(this) || asset != activeAsset || amount != activeAmount
+            !loanActive || msg.sender != addressesProvider.getPool() || initiator != address(this)
+                || asset != activeAsset || amount != activeAmount
         ) {
             revert InvalidCallback();
         }
