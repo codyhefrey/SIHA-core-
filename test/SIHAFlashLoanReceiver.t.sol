@@ -32,25 +32,22 @@ contract SIHAFlashLoanReceiverTest {
     }
 
     function testRejectsAmountAboveConfiguredCap() public {
-        (bool success,) = address(receiver).call(
-            abi.encodeCall(receiver.requestFlashLoan, (address(token), 101 ether))
-        );
+        (bool success,) = address(receiver)
+            .call(abi.encodeCall(receiver.requestFlashLoan, (address(token), 101 ether)));
         require(!success, "CAP_NOT_ENFORCED");
     }
 
     function testPauseBlocksRequests() public {
         receiver.setPaused(true);
-        (bool success,) = address(receiver).call(
-            abi.encodeCall(receiver.requestFlashLoan, (address(token), 1 ether))
-        );
+        (bool success,) = address(receiver)
+            .call(abi.encodeCall(receiver.requestFlashLoan, (address(token), 1 ether)));
         require(!success, "PAUSE_NOT_ENFORCED");
     }
 
     function testRejectsPremiumAboveConfiguredLimit() public {
         pool.setPremium(0.2 ether);
-        (bool success,) = address(receiver).call(
-            abi.encodeCall(receiver.requestFlashLoan, (address(token), 10 ether))
-        );
+        (bool success,) = address(receiver)
+            .call(abi.encodeCall(receiver.requestFlashLoan, (address(token), 10 ether)));
         require(!success, "PREMIUM_LIMIT_NOT_ENFORCED");
     }
 }
