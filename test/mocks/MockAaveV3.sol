@@ -42,8 +42,9 @@ contract MockAaveV3Pool {
     ) external {
         require(IERC20Minimal(asset).transfer(receiverAddress, amount), "LOAN_TRANSFER");
         require(
-            IFlashLoanCallback(receiverAddress)
-                .executeOperation(asset, amount, premium, receiverAddress, params),
+            IFlashLoanCallback(receiverAddress).executeOperation(
+                asset, amount, premium, receiverAddress, params
+            ),
             "CALLBACK"
         );
         require(
