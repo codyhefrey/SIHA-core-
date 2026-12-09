@@ -1,21 +1,40 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.26;
+
 contract MockERC20 {
- string public constant name = "Mock Asset";
- string public constant symbol = "MOCK";
- uint8 public constant decimals = 18;
- uint256 public totalSupply;
- mapping(address => uint256) public balanceOf;
- mapping(address => mapping(address => uint256)) public allowance;
- function mint(address to, uint256 amount) external { totalSupply += amount; balanceOf[to] += amount; }
- function approve(address spender, uint256 amount) external returns (bool) { allowance[msg.sender][spender] = amount; return true; }
- function transfer(address to, uint256 amount) external returns (bool) {
-  require(balanceOf[msg.sender] >= amount, "BALANCE");
-  balanceOf[msg.sender] -= amount; balanceOf[to] += amount; return true;
- }
- function transferFrom(address from, address to, uint256 amount) external returns (bool) {
-  uint256 permitted = allowance[from][msg.sender];
-  require(permitted >= amount, "ALLOWANCE"); require(balanceOf[from] >= amount, "BALANCE");
-  allowance[from][msg.sender] = permitted - amount; balanceOf[from] -= amount; balanceOf[to] += amount; return true;
- }
+    string public constant name = "Mock Asset";
+    string public constant symbol = "MOCK";
+    uint8 public constant decimals = 18;
+    uint256 public totalSupply;
+
+    mapping(address => uint256) public balanceOf;
+    mapping(address => mapping(address => uint256)) public allowance;
+
+    function mint(address to, uint256 amount) external {
+        totalSupply += amount;
+        balanceOf[to] += amount;
+    }
+
+    function approve(address spender, uint256 amount) external returns (bool) {
+        allowance[msg.sender][spender] = amount;
+        return true;
+    }
+
+    function transfer(address to, uint256 amount) external returns (bool) {
+        require(balanceOf[msg.sender] >= amount, "BALANCE");
+        balanceOf[msg.sender] -= amount;
+        balanceOf[to] += amount;
+        return true;
+    }
+
+    function transferFrom(address from, address to, uint256 amount) external returns (bool) {
+        uint256 permitted = allowance[from][msg.sender];
+        require(permitted >= amount, "ALLOWANCE");
+        require(balanceOf[from] >= amount, "BALANCE");
+
+        allowance[from][msg.sender] = permitted - amount;
+        balanceOf[from] -= amount;
+        balanceOf[to] += amount;
+        return true;
+    }
 }
